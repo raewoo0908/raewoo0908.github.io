@@ -353,7 +353,7 @@ UNet is an evolution of FCN that appeared in the same year FCN came out (2015). 
 - In medical image analysis (cells, tissue, CT, MRI, etc.), a single-pixel error can significantly affect the diagnosis. Combining context information that knows <u>**what**</u> an object is with location information that tells <u>**exactly where**</u> it is and where its boundary lies was extremely important. Also, because cells touch each other, <u>**the thin boundaries between adjoining objects**</u> must be captured precisely.
 - In addition, unlike general computer vision datasets (ImageNet, COCO), medical images have the practical limitation that expert manual labeling is very expensive and <u>**the data itself is hard to obtain**</u>. 
 
-So UNet arrived introduced as "a network and training strategy that makes strong use of data augmentation". 
+So UNet was introduced as "a network and training strategy that makes strong use of data augmentation". 
 
 > *we present a network and training strategy that relies on the strong use of data augmentation to use the available annotated samples more efficiently.*
 

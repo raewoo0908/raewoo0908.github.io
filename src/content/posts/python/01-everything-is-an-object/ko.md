@@ -174,10 +174,10 @@ addr = id(x)    # 객체의 시작 주소
 
 print("id(x)          =", hex(addr))                  
 print("getrefcount    =", sys.getrefcount(x) - 1)     # -1: 인자로 넘기며 생긴 임시 참조 제외
-print("*(Py_ssize_t*)addr =", ctypes.c_ssize_t.from_address(addr).value)  # 그 시작 주소(addr)부터 8바이트(ob_ref_cnt)를 부호있는 정수로 읽기
+print("*(Py_ssize_t*)addr =", ctypes.c_ssize_t.from_address(addr).value)  # 그 시작 주소(addr)부터 8바이트(ob_refcnt)를 부호있는 정수로 읽기
 
 y = x                                                  # 객체에 alias 하나 추가
-print("y = x 후 다시   =", ctypes.c_ssize_t.from_address(addr).value) # 그 시작 주소(addr)부터 8바이트(ob_ref_cnt)를 부호있는 정수로 읽기 -> 2가 나옴
+print("y = x 후 다시   =", ctypes.c_ssize_t.from_address(addr).value) # 그 시작 주소(addr)부터 8바이트(ob_refcnt)를 부호있는 정수로 읽기 -> 2가 나옴
 
 # 헤더의 두 번째 8바이트는 ob_type
 print("ob_type == id(list):",
@@ -187,8 +187,8 @@ print("ob_type == id(list):",
 ```text
 id(x)          = 0x1044cc880    // ["some", "list"] 객체의 시작 주소는 0x1044cc880
 getrefcount    = 1              // 그 객체를 참조하는 변수의 개수는 1개
-*(Py_ssize_t*)addr = 1          // 그 객체의 시작 주소부터 처음 8byte 값은 1. 즉, ob_ref_cnt == 1
-y = x 후 다시   = 2               // alias를 하나 추가하니 ob_ref_cnt == 2
+*(Py_ssize_t*)addr = 1          // 그 객체의 시작 주소부터 처음 8byte 값은 1. 즉, ob_refcnt == 1
+y = x 후 다시   = 2               // alias를 하나 추가하니 ob_refcnt == 2
 ob_type == id(list): True       // 그 다음 8byte(ob_type)를 읽어보니 list 객체 타입의 시작주소와 동일.
 ```
  
