@@ -61,7 +61,7 @@ Unfortunately, the more pairwise comparisons we make, the more likely we are to 
 >
 > - Probability of not being fooled in one comparison: $0.95$
 > - Probability of not being fooled in all 6: $0.95^6 ≈ 0.735$
-> - **Probability of being fooled at least once in 6: $1 − 0.95^6 ≈ 26.5\%$**
+> - **Probability of being fooled at least once in 6:** $1 − 0.95^6 ≈ 26.5\%$
 >
 > Generalizing, we get the following.
 >
@@ -92,7 +92,7 @@ In this case, the permutation test procedure can be summarized as follows.
 > 2. Shuffle and draw four resamples of five values each.
 > 3. Record the mean of each group.
 > 4. Record the variance among the four group means.
-> 5. Repeat steps 2\~4 many times (e.g., 1,000 times).
+> 5. Repeat steps 2~4 many times (e.g., 1,000 times).
 
 In the permutation test, what percentage of all the repetitions produce <u>**shuffled, fake data whose variance is greater than the actually observed variance**</u>? That proportion is exactly the <u>**p-value**</u>.
 
@@ -108,15 +108,12 @@ Now let's walk through the permutation test steps above again.
 1. **Compute the "observed variance" from the actual data**
 
    Computing the mean of each version gives 172.8, 182.6, 175.6, and 164.6, as in the table above. The variance of these four means is **about 55.43**, a single number expressing how spread out the version means are.
-
 2. **Simulate "What if the version doesn't matter?"**
 
    If the four versions were truly identical, it shouldn't matter which session time is attached to which page. So we put the 20 values in a box, shuffle them, split them back into 4 groups of 5, and recompute the variance of the means. We treat the resulting variance as one instance of **"the variance that chance alone can produce."**
-
 3. **Repeat this thousands of times**
 
    This gives us thousands of <strong>"variances that arise by chance when there is no difference."</strong>
-
 4. **Count what percentage exceed the observed value → p-value**
 
    The proportion of those thousands that exceed 55.43 is the p-value. The result is **0.09278**, meaning about 9.3% of the shuffled results were spread out more than the actual data.
@@ -167,7 +164,6 @@ The session times of the 20 people above vary from 155 sec to 195 sec. This scat
 1. **Due to the version:** cases where <u>**differences between versions**</u> produced the variance.
 
    → This is exactly the <u>**"signal"**</u> we're looking for.
-
 2. **Due to the individual:** cases where the variance arose from <u>**individual tendencies (people in a hurry, people taking their time)**</u>, regardless of the version.
 
    → This is <u>**"noise"**</u> unrelated to differences between versions.
@@ -190,21 +186,17 @@ If it's larger, the version really has an effect; if they're similar, it's just 
 1. **Summarizing the size of the pieces in a single number: SS (Sum of Squares)**
 
    Variance decomposition let us split all 20 observations into two pieces each. Now we need to summarize each kind of piece in a single number, and the tool we use is the <u>**sum of squares (SS)**</u>. That's because if we simply added them up, the negatives and positives would cancel out.
-
    - **Sum of squares of the version effect = 831.4** (the total amount of fluctuation caused by the version)
    - **Sum of squares of the individual differences = 1618.4** (the total amount of fluctuation caused by individual tendencies)
    - Adding the two gives **2449.8** = the total amount of fluctuation
 
    This can be interpreted as follows: of the reasons session time differs from person to person, **about 34% is due to the page**, and **about 66% is simply due to individual tendencies.**
-
 2. **Making it fair: MS (Mean Square)**
 
    Here, we shouldn't compare $831.4$ and $1618.4$ directly. The sum of squares always grows as the number of data points (the sample size) grows. Naturally — it's a "sum." In other words, the individual-difference side adds up **20 people's worth**, while the version-effect side comes from **differences among 4 pages**, so comparing the two by their sums of squares is unfair. Therefore, we need to divide each sum of squares by its degrees of freedom to compare them fairly.
-
    - There are 4 versions, but once the grand mean is fixed, knowing just 3 determines the last one
 
      → <u>**degrees of freedom = 3**</u>
-
    - There are 20 individuals, but the last person in each version is determined automatically (since they must sum to 0)
 
      → <u>**degrees of freedom = 20 − 4 = 16**</u>
@@ -214,7 +206,6 @@ If it's larger, the version really has an effect; if they're similar, it's just 
    $$
 
    The result has flipped. In sums of squares — that is, in total amount — individual differences were larger, but **per unit, the version differences are larger.**
-
 3. **Comparing as a ratio: the F-statistic**
 
    Expressing the version MS and individual MS as a ratio lets us capture, in a single number — the <u>**F-statistic**</u> — how much more effect the version differences had than individual differences.
@@ -224,7 +215,6 @@ If it's larger, the version really has an effect; if they're similar, it's just 
    $$
 
    By computing the F-statistic like this, we can tell <u>**how many times larger the version effect was than individual differences**</u>. However, we still don't know the standard for whether this is <u>**"sufficiently" large**</u>, so we can't judge from this one number alone. In other words, we need a <u>**standard**</u>.
-
 4. **Final verdict: the p-value**
 
    <u>**"In a world where all the pages are the same, if we repeated the same experiment (4 pages × 5 people) countless times, what is the probability (p-value) of getting an F of 2.74 or more?"**</u>
