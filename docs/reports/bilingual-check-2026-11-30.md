@@ -219,3 +219,5 @@
 
 ---
 
+Discord 전송: 아래 요약을 `DISCORD_WEBHOOK_URL`로 전송했습니다.
+
