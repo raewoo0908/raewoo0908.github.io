@@ -420,26 +420,30 @@ $$
   To test this hypothesis, we can compute how much the A or B matrices of a LoRA fine-tuned with a small rank and one fine-tuned with a large rank overlap in direction. To that end, the authors asked this question.
 
   > ***"how much of the subspace spanned by the top $i$ singular vectors in $U_{A_{r=8}}$ (for $1 ≤i≤8$) is contained in the subspace spanned by top $j$ singular vectors of $U_{A_{r=64}}$ (for $1 ≤j ≤64$)?"***
+  >
+  > ***"How much of the space formed by the top $i$ directions of $r=8$ lies inside the space formed by the top $j$ directions of $r=64$?"***
 
-  To answer it, they computed a quantitative score with the formula below. It measures, across multiple directions, how much two vectors overlap — **1 if they point the same way, 0 if they are orthogonal (completely unrelated)** — and averages the result. The numerator sums the overlaps (squared cosines) over all direction pairs, and dividing by $\min(i, j)$ scales it to between 0 and 1.
+  To answer it, they computed a quantitative score with the formula below. The formula condenses into a single number how much the top $i$ directions of $r=8$ are contained in the space formed by the top $j$ directions of $r=64$.
 
   $$
   \phi(A_{r=8}, A_{r=64}, i, j) = \frac{\lVert U_{A_{r=8}}^{i\top} U_{A_{r=64}}^{j} \rVert_F^2}{\min(i, j)} \in [0, 1]
   $$
 
+  In other words, $\phi(1, j)$ measures how much the top direction of $r=8$ is contained **within the entire $j$-dimensional space**.
+
   ![Heatmaps of the subspace similarity φ between the top singular vectors of A_r=8 and A_r=64 for ΔW_q and ΔW_v](./image/subspace-similarity-heatmap.png)
 
-  - For 'the direction in the $r=8$ LoRA's A matrix that changes the input the most ($i=1$)', the cosine similarity with 'all directions of the $r=64$ LoRA's A matrix' is 0.5 or higher.
+  - The overlap between 'the direction in the $r=8$ LoRA's A matrix that changes the input the most ($i=1$)' and 'every space spanned by the top $j$ directions of the $r=64$ LoRA's A matrix' is always 0.5 or higher.
 
-    - This means the $r=64$ fine-tuning also found the direction that matters most to the $r=8$ fine-tuning,
+    - This means the single direction that matters most to the $r=8$ LoRA fine-tuning overlaps with the space built by the $r=64$ LoRA fine-tuning, and that adding more directions doesn't increase that overlap any further.
 
-  - and conversely, for 'the direction in the $r=64$ LoRA's A matrix that changes the input the most ($j=1$)', the cosine similarity with 'all directions of the $r=8$ LoRA's A matrix' is 0.5 or higher.
+  - Conversely, the overlap between 'the direction in the $r=64$ LoRA's A matrix that changes the input the most ($j=1$)' and 'every space spanned by the top $i$ directions of the $r=8$ LoRA's A matrix' is always 0.5 or higher.
 
     - This means the $r=8$ fine-tuning also found the direction that matters most to the $r=64$ fine-tuning.
 
   - And the plot gets darker toward the bottom right. That means even if you let $\Delta W$ have a higher rank, the number of overlapping directions doesn't grow.
 
-  So the authors conclude that whether the rank is set low or high, the one top direction found by both runs is what the downstream task really needs, and the remaining directions are likely noise accumulated during training. That's why even $r=1$ could get close to full fine-tuning performance.
+  So the authors conclude that whether the rank is set low or high, the <u>**one top direction**</u> found by both runs is what the downstream task really needs, and the remaining directions are likely noise accumulated during training. That's why even $r=1$ could get close to full fine-tuning performance.
 
 ### 4.3. How Much Do the Trainable Parameters Shrink?
 
