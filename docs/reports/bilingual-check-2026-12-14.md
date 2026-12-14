@@ -197,4 +197,4 @@
 
 ---
 
-Discord 전송: 아래 요약을 `DISCORD_WEBHOOK_URL`로 전송했습니다 — 설정 여부는 본문 끝에 기록.
+Discord 전송: `DISCORD_WEBHOOK_URL`이 설정되어 있어 위 요약을 Discord로 전송했습니다(HTTP 204).
